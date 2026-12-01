@@ -1,0 +1,44 @@
+<!--
+/*
+* File: element-component.html
+* Author: Baukó Boján
+* Copyright: 2026, Baukó Boján
+* Group: Szoft II-E
+* Date: 2026-12-01
+* Github: https://github.com/baukobojan
+* Licenc: MIT
+*/
+-->
+
+<h2>Kémiai elemek</h2>
+
+<table class="table table-striped table-info">
+    <thead>
+        <tr>
+            <th>Név</th>
+            <th>Vegyjel</th>
+            <th>Rendszám</th>
+            <th>Atomtömeg</th>
+            <th>Fizikai Állapot</th>
+        </tr>
+    </thead>
+    <tbody>
+        @for(elem of kemiaiElemek; track elem.rendszam){
+            <tr>
+                <td>
+                    {{elem.nev}}
+                        @if(elem.rendszam < 5){
+                            <span class="badge text-bg-secondary text-bg-success">
+                                Könnyű elem
+                            </span>
+                        }
+                </td>
+                <td>{{elem.vegyjel}}</td>
+                <td>{{elem.rendszam}}</td>
+                <td>{{elem.atomtomeg}}</td>
+                <td>{{elem.allapot}}</td>
+              
+            </tr>
+        }
+    </tbody>
+</table>
